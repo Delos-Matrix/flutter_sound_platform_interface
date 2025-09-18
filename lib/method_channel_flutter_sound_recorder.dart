@@ -158,9 +158,15 @@ class MethodChannelFlutterSoundRecorder extends FlutterSoundRecorderPlatform {
 
         case "log":
           {
-            int i = call.arguments['level'];
-            Level l = Level.values.firstWhere((x) => x.value == i);
-            aRecorder!.log(l, call.arguments['msg']);
+            if (aRecorder != null) {
+              int i = call.arguments['level'];
+              Level l = Level.values.firstWhere((x) => x.value == i);
+              aRecorder.log(l, call.arguments['msg']);
+            } else {
+              // Ignore log callbacks from cleaned up iOS hack sessions
+              // This prevents the "Null check operator used on a null value" exception
+              // that occurs during flutter_sound iOS hack cleanup
+            }
           }
           break;
 
